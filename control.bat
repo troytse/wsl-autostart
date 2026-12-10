@@ -31,6 +31,8 @@ goto lxssDetect
 
     REM Start services in the WSL
     REM Define the service commands in commands.txt.
-    for /f %%i in (%~dp0commands.txt) do (wsl sudo %%i %*)
+    %~d0
+    cd "%~p0"
+    for /f %%i in (commands.txt) do (wsl sudo %%i %*)
 
 :end
